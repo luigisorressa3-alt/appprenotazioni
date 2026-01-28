@@ -1,0 +1,450 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">import React, { useState } from 'react';</span></p>
+<p class="p2"><span class="s1">import {<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>User,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Instagram,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Phone,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Info,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>MoveDiagonal,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Palette,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Calendar,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Upload,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Send,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>CheckCircle2,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ChevronRight,<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ChevronLeft,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Loader2,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Camera,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>ShieldAlert,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>Image as ImageIcon</span></p>
+<p class="p2"><span class="s1">} from 'lucide-react';</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">// --- CONFIGURAZIONE ---</span></p>
+<p class="p2"><span class="s1">const CLOUD_NAME = 'dmzxzjy3b';<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1">const UPLOAD_PRESET = 'qwonr5tg';</span></p>
+<p class="p2"><span class="s1">const ARTIST_PHONE = '393474184010';<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1">// ----------------------</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">interface FormState {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>name: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>instagram: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>phone: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>idea: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>style: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>color: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>dimensions: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>placement: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>availability: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>health: {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>allergies: boolean;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>medications: boolean;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>diabetes: boolean;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>notes: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>images: {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>reference: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>anatomy: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>existing: string;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1">}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">const App: React.FC = () =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const [step, setStep] = useState(1);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const [isUploading, setIsUploading] = useState&lt;string | null&gt;(null);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const [formData, setFormData] = useState&lt;FormState&gt;({</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>name: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>instagram: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>phone: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>idea: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>style: 'Fine Line',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>color: 'Nero/Grigio',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>dimensions: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>placement: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>availability: '',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>health: {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>allergies: false,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>medications: false,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>diabetes: false,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>notes: ''</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>images: { reference: '', anatomy: '', existing: '' }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const updateField = (field: string, value: any) =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (field.includes('.')) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const [parent, child] = field.split('.');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>setFormData(prev =&gt; ({</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>...prev,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>[parent]: { ...(prev as any)[parent], [child]: value }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>}));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} else {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>setFormData(prev =&gt; ({ ...prev, [field]: value }));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const handleFileUpload = async (e: React.ChangeEvent&lt;HTMLInputElement&gt;, type: keyof FormState['images']) =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const file = e.target.files?.[0];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>if (!file) return;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>setIsUploading(type);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const data = new FormData();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>data.append('file', file);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>data.append('upload_preset', UPLOAD_PRESET);</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>try {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>method: 'POST',</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>body: data,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>const result = await res.json();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>if (result.secure_url) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>updateField(`images.${type}`, result.secure_url);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} catch (err) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>alert('Errore durante l\'upload. Riprova.');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>} finally {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>setIsUploading(null);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const isStepValid = () =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>switch(step) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 1:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return formData.name.trim().length &gt; 2 &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">               </span>formData.instagram.trim().length &gt; 2 &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">               </span>formData.phone.trim().length &gt; 5;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 2:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return formData.idea.trim().length &gt; 10 &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">               </span>formData.dimensions.trim() !== '' &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">               </span>formData.placement.trim().length &gt; 2;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 3:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return formData.availability.trim().length &gt; 5;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 4:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return true; // Salute è facoltativo</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 5:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>// Foto ora non sono obbligatorie</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return true;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>default:</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>return false;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const sendToWhatsApp = () =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const healthStatus = [</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>formData.health.allergies ? '⚠️ ALLERGIE' : null,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>formData.health.medications ? '💊 MEDICINALI' : null,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>formData.health.diabetes ? '🩸 DIABETE/EPILESSIA' : null,</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>].filter(Boolean).join(', ') || 'Nessuna segnalazione';</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const msg = `*NUOVA RICHIESTA TATTOO - INKFLOW*</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">*CLIENTE*</span></p>
+<p class="p2"><span class="s1">👤 Nome: ${formData.name}</span></p>
+<p class="p2"><span class="s1">📸 IG: ${formData.instagram}</span></p>
+<p class="p2"><span class="s1">📱 Tel: ${formData.phone}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">*PROGETTO*</span></p>
+<p class="p2"><span class="s1">💡 Idea: ${formData.idea}</span></p>
+<p class="p2"><span class="s1">🎨 Stile: ${formData.style}</span></p>
+<p class="p2"><span class="s1">🩸 Colore: ${formData.color}</span></p>
+<p class="p2"><span class="s1">📏 Dimensione: ${formData.dimensions} cm</span></p>
+<p class="p2"><span class="s1">📍 Posizione: ${formData.placement}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">*LOGISTICA*</span></p>
+<p class="p2"><span class="s1">📅 Disponibilità: ${formData.availability}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">*SALUTE*</span></p>
+<p class="p2"><span class="s1">🏥 Stato: ${healthStatus}</span></p>
+<p class="p2"><span class="s1">📝 Note: ${formData.health.notes || 'Nessuna nota aggiuntiva'}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">*ALLEGATI*</span></p>
+<p class="p2"><span class="s1">🖼️ Riferimento: ${formData.images.reference || 'N/A'}</span></p>
+<p class="p2"><span class="s1">🦴 Anatomia Zona: ${formData.images.anatomy || 'N/A'}</span></p>
+<p class="p2"><span class="s1">💉 Tatuaggi vicini: ${formData.images.existing || 'N/A'}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">_Inviato tramite InkFlow Ultimate_`;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>const encoded = encodeURIComponent(msg);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>window.open(`https://wa.me/${ARTIST_PHONE}?text=${encoded}`, '_blank');</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const renderStep = () =&gt; {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>switch(step) {</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 1: return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-6 animate-in fade-in duration-500"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="mb-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-extrabold text-white tracking-tighter uppercase"&gt;Contatti&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-[#737373]"&gt;I tuoi recapiti (tutti i campi sono obbligatori).&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;User className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Nome e Cognome"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.name}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('name', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;Instagram className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Username Instagram (@...)"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.instagram}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('instagram', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;Phone className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Numero di Telefono"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.phone}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('phone', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 2: return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-6 animate-in fade-in duration-500"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="mb-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-extrabold text-white tracking-tighter uppercase"&gt;Il Progetto&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-[#737373]"&gt;Dettagli tecnici del tatuaggio.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;Info className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;textarea<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Descrivi la tua idea (min. 10 caratteri)..."</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none h-32 resize-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.idea}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('idea', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="grid grid-cols-2 gap-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;Palette className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none appearance-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>value={formData.style}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>onChange={e =&gt; updateField('style', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Fine Line&lt;/option&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Blackwork&lt;/option&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Realistico&lt;/option&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Old School&lt;/option&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;MoveDiagonal className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>placeholder="Dimens. (cm)"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>type="number"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>value={formData.dimensions}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>onChange={e =&gt; updateField('dimensions', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>placeholder="Posizione sul corpo (es. Avambraccio interno)"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 text-white outline-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>value={formData.placement}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>onChange={e =&gt; updateField('placement', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 3: return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-6 animate-in fade-in duration-500"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="mb-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-extrabold text-white tracking-tighter uppercase"&gt;Logistica&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-[#737373]"&gt;Quando saresti disponibile per la seduta?&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;Calendar className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;textarea<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Es: Lunedì pomeriggio, Mercoledì tutto il giorno..."</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none h-40 resize-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.availability}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('availability', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 4: return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-6 animate-in fade-in duration-500"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="mb-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-extrabold text-white tracking-tighter uppercase"&gt;Salute&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-[#737373]"&gt;Informazioni di sicurezza (facoltative).&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>{[</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'health.allergies', label: 'Ho allergie (inchiostro, lattice, metalli, ecc.)' },</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'health.medications', label: 'Assumo regolarmente medicinali' },</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'health.diabetes', label: 'Soffro di Diabete, Epilessia o patologie cardiache' }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>].map(item =&gt; (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label key={item.id} className="flex items-center gap-4 bg-[#111] border border-[#262626] rounded-2xl p-5 cursor-pointer hover:border-[#D4AF37]/50 transition-all"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>type="checkbox"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>className="w-6 h-6 rounded border-[#262626] bg-[#0a0a0a] text-[#D4AF37] focus:ring-[#D4AF37]"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>checked={(formData as any).health[item.id.split('.')[1]]}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>onChange={e =&gt; updateField(item.id, e.target.checked)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span className="text-sm text-white font-medium"&gt;{item.label}&lt;/span&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>))}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;ShieldAlert className="absolute left-4 top-4 text-[#D4AF37] w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;textarea<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>placeholder="Eventuali note aggiuntive..."</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="w-full bg-[#0a0a0a] border border-[#262626] rounded-2xl p-4 pl-12 text-white outline-none h-24 resize-none"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>value={formData.health.notes}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onChange={e =&gt; updateField('health.notes', e.target.value)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>case 5: return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="space-y-6 animate-in fade-in duration-500"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;header className="mb-8"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-4xl font-extrabold text-white tracking-tighter uppercase"&gt;Foto&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-[#737373]"&gt;Carica i riferimenti (facoltativo).&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/header&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="grid grid-cols-1 gap-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>{[</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'reference', label: 'immagine reference tattoo', icon: &lt;ImageIcon /&gt; },</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'anatomy', label: 'Foto Zona Corpo', icon: &lt;Camera /&gt; },</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>{ id: 'existing', label: 'Tatuaggi Vicini', icon: &lt;Upload /&gt; }</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>].map((slot) =&gt; (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div key={slot.id} className="bg-[#111] border border-[#262626] rounded-3xl p-5 flex items-center justify-between"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="flex items-center gap-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="w-12 h-12 bg-[#222] rounded-xl flex items-center justify-center text-[#D4AF37]"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>{slot.icon}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;p className="text-sm font-bold text-white"&gt;{slot.label}&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>{formData.images[slot.id as keyof FormState['images']] &amp;&amp; (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;p className="text-[10px] text-green-500 font-bold uppercase tracking-widest flex items-center gap-1"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;CheckCircle2 className="w-3 h-3" /&gt; Caricato</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="relative"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>{isUploading === slot.id ? (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;Loader2 className="w-6 h-6 text-[#D4AF37] animate-spin" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>) : formData.images[slot.id as keyof FormState['images']] ? (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;img<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>src={formData.images[slot.id as keyof FormState['images']]}<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>className="w-12 h-12 object-cover rounded-lg border border-[#D4AF37]"<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>alt="preview"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>) : (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;label className="cursor-pointer bg-[#D4AF37] text-black p-2 px-4 rounded-xl text-xs font-bold uppercase hover:bg-[#B8962E] transition-colors"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>Upload</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;input<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span>type="file"<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span>className="hidden"<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                        </span>onChange={(e) =&gt; handleFileUpload(e, slot.id as keyof FormState['images'])}<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                      </span>/&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                  </span>)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>))}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>default: return null;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const progress = (step / 5) * 100;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>const valid = isStepValid();</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>return (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div className="min-h-screen flex flex-col items-center justify-center p-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="w-full max-w-xl bg-[#000000] border border-[#1a1a1a] rounded-[2.5rem] overflow-hidden gold-glow relative"&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>{/* Progress Bar */}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="absolute top-0 left-0 w-full h-1 bg-[#1a1a1a]"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>className="h-full bg-[#D4AF37] transition-all duration-700 ease-out"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>style={{ width: `${progress}%` }}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&gt;&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="p-8 md:p-12"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;nav className="flex justify-between items-center mb-12"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center gap-2"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="w-8 h-8 bg-[#D4AF37] rounded-lg flex items-center justify-center font-black text-black"&gt;IF&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="font-bold tracking-tighter text-xl"&gt;InkFlow &lt;span className="text-[#D4AF37]"&gt;Ultimate&lt;/span&gt;&lt;/span&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span className="text-xs font-bold text-[#444] tracking-widest uppercase"&gt;Step {step} di 5&lt;/span&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/nav&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>{renderStep()}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="mt-12 flex gap-4"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>{step &gt; 1 &amp;&amp; (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onClick={() =&gt; setStep(step - 1)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className="p-5 rounded-2xl bg-[#111] text-white hover:bg-[#1a1a1a] transition-all"</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ChevronLeft /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>{step &lt; 5 ? (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onClick={() =&gt; valid &amp;&amp; setStep(step + 1)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>disabled={!valid}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className={`flex-1 p-5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${valid ? 'bg-white text-black hover:scale-[1.02] active:scale-[0.98]' : 'bg-[#1a1a1a] text-[#444] cursor-not-allowed opacity-50'}`}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>Continua &lt;ChevronRight className="w-5 h-5" /&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>) : (</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button<span class="Apple-converted-space"> </span></span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>onClick={() =&gt; valid &amp;&amp; sendToWhatsApp()}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>disabled={!valid || !!isUploading}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>className={`flex-1 p-5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all shadow-xl ${valid &amp;&amp; !isUploading ? 'bg-[#D4AF37] text-black hover:scale-[1.02] active:scale-[0.98] shadow-[#D4AF37]/20' : 'bg-[#1a1a1a] text-[#444] cursor-not-allowed opacity-50'}`}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span>&lt;Send className="w-5 h-5" /&gt; Invia su WhatsApp</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;footer className="mt-8 text-center"&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p className="text-[10px] text-[#444] font-bold uppercase tracking-[0.4em]"&gt;Designed for Elite Artists • 2024&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p2"><span class="s1">};</span></p>
+<p class="p1"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1">export default App;</span></p>
+</body>
+</html>
